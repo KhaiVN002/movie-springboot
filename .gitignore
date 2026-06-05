@@ -1,0 +1,5 @@
+docker/db/
+*.sql
+node_modules/
+target/
+.idea/
