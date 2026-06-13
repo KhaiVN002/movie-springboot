@@ -177,7 +177,7 @@ class AuthenticationService implements OnDestroy {
     }
 
     get isLoggedIn(): boolean {
-        return this.loggedIn.value;
+        return !!this.getAccessToken();
     }
 
     get isRefreshing(): boolean {

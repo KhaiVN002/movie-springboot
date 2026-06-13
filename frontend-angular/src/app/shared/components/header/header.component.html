@@ -10,8 +10,10 @@
                 <li class="menu-item" [class.opened]="isItemOpened[0]" (click)="toggleItem(0)">
                     <a [routerLink]="['/movies']">Phim</a>
                     <ul class="submenu">
-                        <li><a [routerLink]="['/movies']" [queryParams]="{ status: 'now_showing' }">Phim đang chiếu</a></li>
-                        <li><a [routerLink]="['/movies']" [queryParams]="{ status: 'coming_soon' }">Phim sắp chiếu</a></li>
+                        <li><a [routerLink]="['/movies']" [queryParams]="{ status: 'now_showing' }">Phim đang chiếu</a>
+                        </li>
+                        <li><a [routerLink]="['/movies']" [queryParams]="{ status: 'coming_soon' }">Phim sắp chiếu</a>
+                        </li>
                     </ul>
                 </li>
                 <li class="menu-item" [class.opened]="isItemOpened[1]" (click)="toggleItem(1)">
@@ -43,6 +45,7 @@
                     <a [routerLink]="['/login']">Đăng nhập</a>
                 </li>
                 <li *ngIf="user" class="menu-item" [class.active]="isItemOpened[4]" (click)="toggleItem(4)">
+                    {{ user }}
                     <a class="spec" [routerLink]="['/profile']">
                         <div class="img-wrapper">
                             <img *ngIf="user.avatarURL" [src]="user.avatarURL" />
@@ -51,7 +54,7 @@
                     </a>
                     <ul class="submenu">
                         <li><a [routerLink]="['/profile']">Hồ sơ</a></li>
-                        <li><a [style.cursor]="'pointer'" (click)="logout()" >Đăng xuất</a></li>
+                        <li><a [style.cursor]="'pointer'" (click)="logout()">Đăng xuất</a></li>
                     </ul>
                 </li>
             </ul>

@@ -21,7 +21,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 10
-      start_period: 30s # chờ lâu hơn vì data.sql ~290MB
+      start_period: 30s
 
   redis:
     image: redis:7
@@ -89,13 +89,34 @@ services:
     networks:
       - app-network
 
-  frontend:
+  # ==========================
+  # FRONTEND DEV (WATCH MODE)
+  # ==========================
+  frontend-dev:
+    build:
+      context: ./frontend-angular
+      dockerfile: Dockerfile.dev
+    ports:
+      - "4200:4200"
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend-angular
+          target: /app
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  # ==========================
+  # FRONTEND PROD (NGINX)
+  # ==========================
+  frontend-prod:
     build:
       context: ./frontend-angular
       dockerfile: Dockerfile
-    container_name: angular-frontend
     ports:
-      - "80:80"
+      - "8081:80"
     depends_on:
       - backend
     networks:

@@ -58,8 +58,9 @@ export class LoginPageComponent {
         }).subscribe({
             next: (response) => {
                 if (response.success && response.data) {
-                    const redirectTo = this.route.snapshot.queryParamMap.get('redirecTo') || '/home';
-                    this.router.navigateByUrl(redirectTo);
+                    const redirectTo = this.route.snapshot.queryParamMap.get('redirectTo') || '/home';
+                    window.location.href = redirectTo;
+                    
                 }
                 else {
                     this.notificationId = 3;

@@ -33,23 +33,20 @@ export class HeaderComponent implements OnInit {
         private router: Router
     ) { }
 
-    ngOnInit(): void {
-        if (this.authService.isLoggedIn) {
-            this.userService.getMyInfoPreview().subscribe({
-                next: (response) => {
-                    if (response.success && response.data) {
-                        this.user = response.data;
-                    }
-                    else {
-                        console.log(`api error: ${response.message}`);
-                    }
-                },
-                error: (err) => {
-                    console.log(`error: ${err.error.message}`);
-                }
-            })
-        }
+ngOnInit(): void {
+
+    // ✅ 1. Nếu reload mà đã có token
+    if (this.authService.getAccessToken()) {
+        this.loadUser();
     }
+
+    // ✅ 2. Nếu login sau đó
+    this.authService.isLogined$.subscribe(isLoggedIn => {
+        if (isLoggedIn) {
+            this.loadUser();
+        }
+    });
+}
 
     @HostListener('window:scroll', [])
     onScroll() {
@@ -92,5 +89,13 @@ export class HeaderComponent implements OnInit {
             }
         });
     }
-
+loadUser() {
+    this.userService.getMyInfoPreview().subscribe({
+        next: (response) => {
+            if (response.success && response.data) {
+                this.user = response.data;
+            }
+        }
+    });
+}
 }

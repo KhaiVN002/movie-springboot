@@ -21,11 +21,11 @@ export const routes: Routes = [
         children: [
             { path: "home", component: HomePageComponent },
             { path: "movies", component: MoviesPageComponent },
-            { path: "movies/detail/:id", component: MovieDetailPageComponent},
-            { path: "movies/:id/showtimes", component: ShowtimeListPageComponent},
+            { path: "movies/detail/:id", component: MovieDetailPageComponent },
+            { path: "movies/:id/showtimes", component: ShowtimeListPageComponent },
             { path: "profile", component: ProfilePageComponent, canActivate: [AuthGuard] },
-            { path: "booking/:id", component: BookingPageComponent, canActivate: [AuthGuard]},
-            { path: "checkout/:reservationId", component: CheckoutPageComponent, canActivate: [AuthGuard]},
+            { path: "booking/:id", component: BookingPageComponent, canActivate: [AuthGuard] },
+            { path: "checkout/:reservationId", component: CheckoutPageComponent, canActivate: [AuthGuard] },
             { path: "payment-result", component: PaymentResultPageComponent }
         ]
     },
@@ -33,9 +33,9 @@ export const routes: Routes = [
         path: '',
         component: AuthLayoutComponent,
         children: [
-            { path: 'login', component: LoginPageComponent, canActivate: [NoAuthGuard] },
+            { path: 'login', component: LoginPageComponent },
             { path: 'register', component: RegisterPageComponent, canActivate: [NoAuthGuard] },
         ]
     },
-    { path: "**", redirectTo: "home"}
+    { path: "**", redirectTo: "home" }
 ];
